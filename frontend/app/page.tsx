@@ -27,6 +27,7 @@ interface PredictionResult {
 }
 
 export default function Home() {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
   const [file, setFile] = useState<File | null>(null);
   const [patientInfo, setPatientInfo] = useState<{ name: string; dob: string } | null>(null);
   const [result, setResult] = useState<PredictionResult | null>(null);
@@ -38,7 +39,7 @@ export default function Home() {
 
   const fetchHistory = useCallback(async () => {
     try {
-      const response = await fetch('http://localhost:8000/history');
+      const response = await fetch(`${API_URL}/history`);
       if (response.ok) {
         const data = await response.json();
         setHistory(data);
@@ -86,7 +87,7 @@ export default function Home() {
     formData.append('dob', patientData.dob || 'Unknown');
 
     try {
-      const response = await fetch('http://localhost:8000/predict', {
+      const response = await fetch(`${API_URL}/predict`, {
         method: 'POST',
         body: formData,
       });
@@ -118,7 +119,7 @@ export default function Home() {
       formData.append('confidence', result.confidence.toString());
       formData.append('image_preview', result.image_preview || '');
 
-      const response = await fetch('http://localhost:8000/generate_report', {
+      const response = await fetch(`${API_URL}/generate_report`, {
         method: 'POST',
         body: formData,
       });
