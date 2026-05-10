@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+numpy
+pydicom
+nibabel
+scipy
+tensorflow
+scikit-learn
+pillow
+python-jose[cryptography]
+passlib[bcrypt]
+reportlab
+nibabel
+medmnist
